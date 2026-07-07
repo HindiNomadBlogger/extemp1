@@ -1,0 +1,4354 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gbl' xmlns:data='http://www.google.com/2005/gbl' xmlns:expr='http://www.google.com/2005/gbl'>
+
+<head>
+  <meta charset='UTF-8'/>
+  <meta name='viewport' content='width=device-width, initial-scale=1'/>
+  
+  <!-- Title Tag -->
+  <b:if cond='data:view.isHomepage'>
+    <title>Hindi Nomad - Travel, Trek &amp; Explore | Your Ultimate Travel Guide</title>
+  <b:else/>
+    <b:if cond='data:view.isPost'>
+      <title><data:post.title/> - Hindi Nomad</title>
+    <b:else/>
+      <title><data:blog.pageTitle/> - Hindi Nomad</title>
+    </b:if>
+  </b:if>
+  
+  <!-- Meta Description -->
+  <b:if cond='data:view.isHomepage'>
+    <meta name='description' content='Hindi Nomad is your ultimate travel guide for trekking, destinations, and nomad lifestyle. Discover amazing places, travel tips, gear reviews and adventure stories from around the world.'/>
+  <b:else/>
+    <b:if cond='data:view.isPost'>
+      <meta expr:content='data:post.snippet' name='description'/>
+    <b:else/>
+      <meta expr:content='data:blog.metaDescription' name='description'/>
+    </b:if>
+  </b:if>
+  
+  <!-- Essential Meta Tags -->
+  <meta name='robots' content='index, follow'/>
+  <meta name='author' content='Hindi Nomad'/>
+  <link expr:href='data:blog.url' rel='canonical'/>
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property='og:type' content='website'/>
+  <b:if cond='data:view.isPost'>
+    <meta property='og:type' content='article'/>
+    <meta expr:content='data:post.title' property='og:title'/>
+    <meta expr:content='data:post.snippet' property='og:description'/>
+    <meta expr:content='data:post.thumbnailUrl' property='og:image'/>
+    <meta expr:content='data:post.url' property='og:url'/>
+  <b:else/>
+    <meta expr:content='data:blog.title' property='og:title'/>
+    <meta expr:content='data:blog.metaDescription' property='og:description'/>
+    <meta expr:content='data:blog.url' property='og:url'/>
+  </b:if>
+  <meta property='og:site_name' content='Hindi Nomad'/>
+  
+  <!-- Twitter Card Meta Tags -->
+  <meta name='twitter:card' content='summary_large_image'/>
+  <b:if cond='data:view.isPost'>
+    <meta expr:content='data:post.title' name='twitter:title'/>
+    <meta expr:content='data:post.snippet' name='twitter:description'/>
+    <meta expr:content='data:post.thumbnailUrl' name='twitter:image'/>
+  <b:else/>
+    <meta expr:content='data:blog.title' name='twitter:title'/>
+    <meta expr:content='data:blog.metaDescription' name='twitter:description'/>
+  </b:if>
+  
+  <!-- Favicon -->
+  <link href='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7YdwQ7LsGFj1K8RJlQGPK3c1GVBzKbgXdQr2Q2YcL8bJl9HG4/s32/favicon.ico' rel='icon' type='image/x-icon'/>
+  
+  <!-- Google Fonts -->
+  <link rel='preconnect' href='https://fonts.googleapis.com'/>
+  <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin=''/>
+  <link href='https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Source+Sans+Pro:wght@300;400;500;600;700&amp;display=swap' rel='stylesheet'/>
+  
+  <!-- Font Awesome -->
+  <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css' rel='stylesheet'/>
+  
+  <!-- AdSense -->
+  <script async='async' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX' crossorigin='anonymous'></script>
+
+<b:skin><![CDATA[
+/* ==========================================================================
+   HINDI NOMAD TRAVEL BLOG TEMPLATE
+   ========================================================================== */
+
+/* CSS Variables */
+:root {
+  --primary: #1B4F72;
+  --secondary: #E67E22;
+  --accent: #27AE60;
+  --bg: #FFFFFF;
+  --card-bg: #F8F9FA;
+  --text: #2C3E50;
+  --text-light: #7F8C8D;
+  --border: #ECF0F1;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --shadow-hover: rgba(0, 0, 0, 0.15);
+  --transition: all 0.3s ease;
+  --border-radius: 12px;
+  --font-primary: 'Playfair Display', serif;
+  --font-body: 'Source Sans Pro', sans-serif;
+}
+
+/* Dark Mode Variables */
+[data-theme="dark"] {
+  --bg: #121212;
+  --card-bg: #1E1E1E;
+  --text: #E0E0E0;
+  --text-light: #B0B0B0;
+  --border: #333333;
+  --shadow: rgba(255, 255, 255, 0.1);
+  --shadow-hover: rgba(255, 255, 255, 0.15);
+}
+
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text);
+  background-color: var(--bg);
+  transition: var(--transition);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+a {
+  text-decoration: none;
+  color: var(--secondary);
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--primary);
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   TOP BAR
+   ========================================================================== */
+.top-bar {
+  background: var(--primary);
+  color: white;
+  font-size: 12px;
+  padding: 8px 0;
+}
+
+.top-bar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top-bar-text {
+  font-weight: 500;
+}
+
+.top-social {
+  display: flex;
+  gap: 15px;
+}
+
+.top-social a {
+  color: white;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.top-social a:hover {
+  color: var(--secondary);
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION
+   ========================================================================== */
+.header {
+  background: var(--bg);
+  box-shadow: 0 2px 10px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-title {
+  font-family: var(--font-primary);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  margin: 0;
+}
+
+.logo-tagline {
+  font-size: 12px;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: -2px;
+}
+
+/* Navigation */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  color: var(--text);
+  font-weight: 500;
+  font-size: 15px;
+  padding: 10px 0;
+  transition: var(--transition);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+}
+
+/* Dropdown Menu */
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--bg);
+  box-shadow: 0 8px 25px var(--shadow);
+  border-radius: 8px;
+  min-width: 200px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: var(--transition);
+  z-index: 1001;
+}
+
+.nav-item:hover .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-link {
+  display: block;
+  padding: 12px 20px;
+  color: var(--text);
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.dropdown-link:hover {
+  background: var(--card-bg);
+  color: var(--primary);
+}
+
+.dropdown-link:last-child {
+  border-bottom: none;
+}
+
+/* Header Actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search-toggle, .dark-toggle, .mobile-menu-toggle {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: var(--transition);
+}
+
+.search-toggle:hover, .dark-toggle:hover, .mobile-menu-toggle:hover {
+  background: var(--card-bg);
+  color: var(--primary);
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 300px;
+  height: 100vh;
+  background: var(--bg);
+  box-shadow: -5px 0 25px var(--shadow);
+  transition: var(--transition);
+  z-index: 1002;
+  overflow-y: auto;
+}
+
+.mobile-menu.active {
+  right: 0;
+}
+
+.mobile-menu-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mobile-menu-close {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.mobile-nav {
+  padding: 20px;
+}
+
+.mobile-nav-item {
+  margin-bottom: 15px;
+}
+
+.mobile-nav-link {
+  display: block;
+  color: var(--text);
+  font-size: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-weight: 500;
+}
+
+/* Mobile Overlay */
+.mobile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  z-index: 1001;
+}
+
+.mobile-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ==========================================================================
+   READING PROGRESS BAR
+   ========================================================================== */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--secondary);
+  z-index: 1001;
+  transition: width 0.3s ease;
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero {
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+}
+
+.hero-content {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  right: 40px;
+  color: white;
+  z-index: 2;
+}
+
+.hero-category {
+  display: inline-block;
+  background: var(--secondary);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.hero-title {
+  font-family: var(--font-primary);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.hero-excerpt {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  opacity: 0.9;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.hero-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-author img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 12px 25px;
+  border: 2px solid white;
+  color: white;
+  font-weight: 600;
+  border-radius: 25px;
+  transition: var(--transition);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 14px;
+}
+
+.hero-btn:hover {
+  background: white;
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   TRENDING POSTS BAR
+   ========================================================================== */
+.trending-bar {
+  background: var(--card-bg);
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.trending-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  overflow-x: auto;
+}
+
+.trending-label {
+  color: var(--secondary);
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.trending-posts {
+  display: flex;
+  gap: 30px;
+  overflow-x: auto;
+  padding-bottom: 5px;
+}
+
+.trending-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.trending-number {
+  width: 20px;
+  height: 20px;
+  background: var(--secondary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.trending-title {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.trending-title:hover {
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   MAIN LAYOUT
+   ========================================================================== */
+.main-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 40px;
+  margin: 40px auto;
+  max-width: 1200px;
+  padding: 0 20px;
+}
+
+.main-content {
+  min-width: 0;
+}
+
+.sidebar {
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+}
+
+/* Section Headings */
+.section-heading {
+  font-family: var(--font-primary);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 30px;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.section-heading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: var(--secondary);
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   POST CARDS
+   ========================================================================== */
+.posts-grid {
+  display: grid;
+  gap: 30px;
+}
+
+/* Large Featured Card */
+.post-card.featured {
+  grid-column: 1 / -1;
+}
+
+.post-card.featured .post-image {
+  height: 350px;
+}
+
+.post-card.featured .post-title {
+  font-size: 28px;
+}
+
+.post-card.featured .post-excerpt {
+  display: block;
+}
+
+/* Two Column Layout */
+.posts-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+/* Three Column Layout */
+.posts-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* Post Card Base */
+.post-card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: 0 4px 15px var(--shadow);
+  transition: var(--transition);
+  position: relative;
+}
+
+.post-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 8px 25px var(--shadow-hover);
+}
+
+.post-image-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.post-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.post-card:hover .post-image {
+  transform: scale(1.05);
+}
+
+.post-category {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: var(--secondary);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  z-index: 2;
+}
+
+.post-new-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--accent);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  z-index: 2;
+}
+
+.post-content {
+  padding: 25px;
+}
+
+.post-title {
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  color: var(--text);
+  transition: var(--transition);
+}
+
+.post-card:hover .post-title {
+  color: var(--primary);
+}
+
+.post-excerpt {
+  color: var(--text-light);
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  display: none; /* Hidden by default, shown on featured */
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.meta-item i {
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+/* ==========================================================================
+   AD UNITS
+   ========================================================================== */
+.ad-wrapper {
+  text-align: center;
+  margin: 40px 0;
+  clear: both;
+}
+
+.ad-label {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ad-unit {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 0 auto;
+}
+
+.ad-leaderboard {
+  max-width: 970px;
+  height: 90px;
+}
+
+.ad-rectangle {
+  max-width: 336px;
+  height: 280px;
+}
+
+.ad-sidebar {
+  max-width: 300px;
+  height: 250px;
+}
+
+.ad-banner {
+  max-width: 728px;
+  height: 90px;
+}
+
+/* ==========================================================================
+   FEATURED CATEGORIES SECTION
+   ========================================================================== */
+.featured-categories {
+  background: var(--card-bg);
+  padding: 60px 0;
+  margin: 60px 0;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.category-card {
+  position: relative;
+  height: 200px;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px var(--shadow-hover);
+}
+
+.category-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.category-card:hover .category-image {
+  transform: scale(1.1);
+}
+
+.category-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.category-name {
+  font-family: var(--font-primary);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.category-count {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   SIDEBAR
+   ========================================================================== */
+.widget {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 25px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 15px var(--shadow);
+}
+
+.widget-title {
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Search Widget */
+.search-form {
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 45px 12px 15px;
+  border: 2px solid var(--border);
+  border-radius: 25px;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+  transition: var(--transition);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.search-btn {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--primary);
+  color: white;
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.search-btn:hover {
+  background: var(--secondary);
+}
+
+/* About Author Widget */
+.author-widget {
+  text-align: center;
+  background: linear-gradient(135deg, #f8fbff 0%, #e8f4f8 100%);
+}
+
+.author-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  border: 4px solid white;
+  box-shadow: 0 4px 15px var(--shadow);
+}
+
+.author-name {
+  font-family: var(--font-primary);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.author-bio {
+  color: var(--text-light);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.author-social {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.author-social a {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.author-social a:hover {
+  background: var(--secondary);
+  transform: translateY(-2px);
+}
+
+.author-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: var(--primary);
+  color: white;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.author-btn:hover {
+  background: var(--secondary);
+  transform: translateY(-2px);
+}
+
+/* Popular Posts Widget */
+.popular-post {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.popular-post:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.popular-number {
+  width: 25px;
+  height: 25px;
+  background: var(--secondary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.popular-thumbnail {
+  width: 70px;
+  height: 70px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.popular-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.popular-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 5px;
+  color: var(--text);
+  transition: var(--transition);
+}
+
+.popular-title:hover {
+  color: var(--primary);
+}
+
+.popular-date {
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+/* Categories Widget */
+.categories-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-pill {
+  display: inline-block;
+  padding: 6px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.category-pill:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.category-count {
+  background: var(--text-light);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 10px;
+  margin-left: 5px;
+}
+
+/* Newsletter Widget */
+.newsletter-widget {
+  background: linear-gradient(135deg, var(--secondary) 0%, #d68910 100%);
+  color: white;
+  text-align: center;
+}
+
+.newsletter-title {
+  color: white;
+  margin-bottom: 8px;
+}
+
+.newsletter-subtitle {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+.newsletter-form {
+  margin-bottom: 15px;
+}
+
+.newsletter-input {
+  width: 100%;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 25px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.newsletter-btn {
+  width: 100%;
+  padding: 12px 15px;
+  background: white;
+  color: var(--secondary);
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.newsletter-btn:hover {
+  background: var(--bg);
+  transform: translateY(-1px);
+}
+
+.newsletter-privacy {
+  font-size: 11px;
+  opacity: 0.8;
+  line-height: 1.4;
+}
+
+/* Instagram Widget */
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.instagram-item {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  font-size: 24px;
+}
+
+.instagram-handle {
+  text-align: center;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.instagram-btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(45deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+  color: white;
+  border-radius: 20px;
+  font-weight: 600;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.instagram-btn:hover {
+  transform: translateY(-2px);
+  color: white;
+}
+
+/* ==========================================================================
+   SINGLE POST PAGE
+   ========================================================================== */
+.post-header {
+  margin-bottom: 30px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.breadcrumb a {
+  color: var(--text-light);
+  transition: var(--transition);
+}
+
+.breadcrumb a:hover {
+  color: var(--primary);
+}
+
+.breadcrumb-separator {
+  color: var(--text-light);
+}
+
+.post-category-badge {
+  display: inline-block;
+  background: var(--secondary);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.post-title-main {
+  font-family: var(--font-primary);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: 15px;
+}
+
+.post-subtitle {
+  font-size: 20px;
+  color: var(--text-light);
+  line-height: 1.5;
+  margin-bottom: 25px;
+  font-style: italic;
+}
+
+.post-meta-main {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 25px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.post-author-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.post-author-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.post-author-details h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.post-dates {
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.post-stats {
+  display: flex;
+  gap: 20px;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stat-item i {
+  color: var(--secondary);
+}
+
+/* Social Share */
+.social-share {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.share-label {
+  font-weight: 600;
+  color: var(--text);
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.share-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.share-btn {
+  padding: 8px 15px;
+  border-radius: 20px;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.share-btn:hover {
+  transform: translateY(-2px);
+  color: white;
+}
+
+.share-facebook { background: #1877f2; }
+.share-twitter { background: #1da1f2; }
+.share-pinterest { background: #bd081c; }
+.share-whatsapp { background: #25d366; }
+.share-copy { background: var(--text); }
+
+/* Featured Image */
+.post-featured-image {
+  width: 100%;
+  max-height: 500px;
+  object-fit: cover;
+  border-radius: var(--border-radius);
+  margin-bottom: 20px;
+}
+
+.image-caption {
+  text-align: center;
+  font-style: italic;
+  color: var(--text-light);
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+/* Table of Contents */
+.toc-wrapper {
+  background: #f8fbff;
+  border: 1px solid #e3f2fd;
+  border-radius: var(--border-radius);
+  padding: 25px;
+  margin: 30px 0;
+}
+
+.toc-header {
+  display: flex;
+  justify-content: between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.toc-title {
+  font-family: var(--font-primary);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toc-toggle {
+  background: none;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 16px;
+  padding: 5px;
+}
+
+.toc-list {
+  list-style: none;
+  counter-reset: toc-counter;
+}
+
+.toc-list li {
+  counter-increment: toc-counter;
+  margin-bottom: 8px;
+}
+
+.toc-list a {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  padding: 5px 0;
+  transition: var(--transition);
+  position: relative;
+  padding-left: 25px;
+}
+
+.toc-list a::before {
+  content: counter(toc-counter);
+  position: absolute;
+  left: 0;
+  top: 5px;
+  color: var(--secondary);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.toc-list a:hover {
+  color: var(--primary);
+  padding-left: 30px;
+}
+
+.toc-list.collapsed {
+  display: none;
+}
+
+/* Post Content Styles */
+.post-body {
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--text);
+}
+
+.post-body h2 {
+  font-family: var(--font-primary);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-top: 40px;
+  margin-bottom: 15px;
+  padding-left: 15px;
+  border-left: 4px solid var(--secondary);
+  position: relative;
+}
+
+.post-body h3 {
+  font-family: var(--font-body);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 25px;
+  margin-bottom: 12px;
+}
+
+.post-body h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.post-body p {
+  margin-bottom: 20px;
+}
+
+.post-body strong {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.post-body a {
+  color: var(--secondary);
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: var(--transition);
+}
+
+.post-body a:hover {
+  border-bottom-color: var(--secondary);
+}
+
+.post-body blockquote {
+  background: #fef9e7;
+  border-left: 4px solid var(--secondary);
+  padding: 20px;
+  margin: 25px 0;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  position: relative;
+}
+
+.post-body blockquote::before {
+  content: '"';
+  font-size: 60px;
+  color: var(--secondary);
+  position: absolute;
+  top: -10px;
+  left: 15px;
+  font-family: serif;
+}
+
+.post-body ul, .post-body ol {
+  margin: 20px 0;
+  padding-left: 30px;
+}
+
+.post-body li {
+  margin-bottom: 8px;
+  line-height: 1.7;
+}
+
+.post-body ul li {
+  list-style: none;
+  position: relative;
+}
+
+.post-body ul li::before {
+  content: '▸';
+  color: var(--secondary);
+  font-weight: bold;
+  position: absolute;
+  left: -20px;
+}
+
+.post-body img {
+  display: block;
+  margin: 25px auto;
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px var(--shadow);
+}
+
+.post-body figure {
+  margin: 25px 0;
+  text-align: center;
+}
+
+.post-body figcaption {
+  margin-top: 10px;
+  font-style: italic;
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.post-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 25px 0;
+  background: var(--card-bg);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px var(--shadow);
+}
+
+.post-body th, .post-body td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.post-body th {
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.post-body tr:nth-child(even) {
+  background: rgba(0,0,0,0.02);
+}
+
+.post-body code {
+  background: #fff3e0;
+  color: var(--secondary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+}
+
+.post-body pre {
+  background: var(--text);
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 25px 0;
+  position: relative;
+}
+
+.post-body pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+/* Floating Social Share */
+.floating-share {
+  position: fixed;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+}
+
+.floating-share.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.floating-share-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+
+.floating-share-item {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+  transition: var(--transition);
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.floating-share-item:hover {
+  transform: translateX(5px);
+  color: white;
+}
+
+/* Post Footer */
+.post-footer {
+  margin-top: 50px;
+}
+
+.post-tags {
+  margin-bottom: 40px;
+}
+
+.post-tags h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 15px;
+}
+
+.tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag-item {
+  display: inline-  color: var(--secondary);
+  background: var(--card-bg);
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.tag-item:before {
+  content: '#';
+  margin-right: 2px;
+}
+
+.tag-item:hover {
+  background: var(--secondary);
+  color: white;
+  border-color: var(--secondary);
+}
+
+/* Author Bio Box */
+.author-bio-box {
+  background: linear-gradient(135deg, #f8fbff 0%, #e8f4f8 100%);
+  border-radius: var(--border-radius);
+  padding: 30px;
+  margin-bottom: 40px;
+  border: 1px solid #e3f2fd;
+}
+
+.author-bio-content {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.author-bio-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid white;
+  box-shadow: 0 4px 15px var(--shadow);
+  flex-shrink: 0;
+}
+
+.author-bio-text {
+  flex: 1;
+}
+
+.author-bio-title {
+  font-family: var(--font-primary);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.author-bio-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.author-bio-description {
+  color: var(--text-light);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.author-bio-social {
+  display: flex;
+  gap: 10px;
+}
+
+.author-bio-social a {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.author-bio-social a:hover {
+  background: var(--secondary);
+  transform: translateY(-2px);
+}
+
+/* Post Navigation */
+.post-navigation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.nav-post {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  display: flex;
+  gap: 15px;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-post:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--shadow-hover);
+}
+
+.nav-post-thumbnail {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.nav-post-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.nav-post-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 5px;
+}
+
+.nav-post-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+  transition: var(--transition);
+}
+
+.nav-post:hover .nav-post-title {
+  color: var(--primary);
+}
+
+.nav-post-prev {
+  text-align: left;
+}
+
+.nav-post-next {
+  text-align: right;
+  flex-direction: row-reverse;
+}
+
+/* Related Posts */
+.related-posts {
+  margin-bottom: 40px;
+}
+
+.related-posts h3 {
+  font-family: var(--font-primary);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.related-posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.related-post-card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  transition: var(--transition);
+  text-decoration: none;
+  border: 1px solid var(--border);
+}
+
+.related-post-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px var(--shadow-hover);
+}
+
+.related-post-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.related-post-content {
+  padding: 20px;
+}
+
+.related-post-category {
+  font-size: 11px;
+  color: var(--secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.related-post-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+  margin-bottom: 8px;
+  transition: var(--transition);
+}
+
+.related-post-card:hover .related-post-title {
+  color: var(--primary);
+}
+
+.related-post-date {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+/* Comments Section */
+.comments-section {
+  margin-top: 50px;
+  padding-top: 30px;
+  border-top: 2px solid var(--border);
+}
+
+.comments-title {
+  font-family: var(--font-primary);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 25px;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer {
+  background: var(--primary);
+  color: white;
+  margin-top: 80px;
+}
+
+.footer-main {
+  padding: 60px 0 40px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-widget h4 {
+  font-family: var(--font-primary);
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.footer-brand .footer-title {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.footer-tagline {
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 15px;
+  font-style: italic;
+}
+
+.footer-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 20px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-social a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: var(--transition);
+  border: 2px solid transparent;
+}
+
+.footer-social a:hover {
+  background: var(--secondary);
+  border-color: var(--secondary);
+  transform: translateY(-2px);
+  color: white;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 14px;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-links a:hover {
+  color: white;
+  padding-left: 5px;
+}
+
+.footer-links i {
+  width: 16px;
+  color: var(--secondary);
+}
+
+.footer-recent-post {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-recent-post:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.footer-recent-thumbnail {
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.footer-recent-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.footer-recent-title {
+  font-size: 13px;
+  color: white;
+  line-height: 1.4;
+  margin-bottom: 4px;
+  transition: var(--transition);
+  text-decoration: none;
+  display: block;
+}
+
+.footer-recent-title:hover {
+  color: var(--secondary);
+}
+
+.footer-recent-date {
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  background: #154360;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-bottom-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-copyright {
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+}
+
+.footer-links-bottom {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-links-bottom a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.footer-links-bottom a:hover {
+  color: white;
+}
+
+.footer-love {
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+}
+
+/* ==========================================================================
+   UTILITY COMPONENTS
+   ========================================================================== */
+
+/* Back to Top Button */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  z-index: 100;
+  box-shadow: 0 4px 15px var(--shadow);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover {
+  background: var(--secondary);
+  transform: translateY(-3px);
+}
+
+/* Loading Spinner */
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Image Lightbox */
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+}
+
+.lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-content {
+  max-width: 90%;
+  max-height: 90%;
+  position: relative;
+}
+
+.lightbox-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  transition: var(--transition);
+}
+
+.lightbox-close:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.lightbox-caption {
+  position: absolute;
+  bottom: -50px;
+  left: 0;
+  right: 0;
+  color: white;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+/* Tablet Styles */
+@media (max-width: 1024px) {
+  .main-wrapper {
+    grid-template-columns: 1fr 300px;
+    gap: 30px;
+  }
+  
+  .nav-menu {
+    gap: 20px;
+  }
+  
+  .hero-title {
+    font-size: 36px;
+  }
+  
+  .posts-row-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .floating-share {
+    display: none;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  /* Typography adjustments */
+  html {
+    font-size: 14px;
+  }
+  
+  body {
+    font-size: 16px;
+  }
+  
+  /* Layout */
+  .main-wrapper {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 20px;
+  }
+  
+  .sidebar {
+    position: static;
+    order: 2;
+  }
+  
+  /* Header */
+  .top-bar {
+    display: none;
+  }
+  
+  .header-container {
+        padding: 12px 15px;
+  }
+  
+  .logo-title {
+    font-size: 22px;
+  }
+  
+  .nav {
+    display: none;
+  }
+  
+  .mobile-menu-toggle {
+    display: block;
+  }
+  
+  /* Hero Section */
+  .hero {
+    height: 350px;
+    border-radius: 0;
+  }
+  
+  .hero-content {
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+  }
+  
+  .hero-title {
+    font-size: 28px;
+  }
+  
+  .hero-excerpt {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  
+  .hero-meta {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  
+  /* Trending Bar */
+  .trending-content {
+    gap: 15px;
+  }
+  
+  .trending-posts {
+    gap: 20px;
+  }
+  
+  /* Post Cards */
+  .posts-row-2,
+  .posts-row-3 {
+    grid-template-columns: 1fr;
+  }
+  
+  .post-card.featured .post-title {
+    font-size: 24px;
+  }
+  
+  .post-title {
+    font-size: 18px;
+  }
+  
+  .post-content {
+    padding: 20px;
+  }
+  
+  /* Categories Grid */
+  .categories-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .category-card {
+    height: 150px;
+  }
+  
+  .category-name {
+    font-size: 20px;
+  }
+  
+  /* Single Post */
+  .post-title-main {
+    font-size: 28px;
+  }
+  
+  .post-subtitle {
+    font-size: 18px;
+  }
+  
+  .post-meta-main {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  
+  .social-share {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .share-buttons {
+    flex-wrap: wrap;
+  }
+  
+  .share-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+  
+  /* Table of Contents */
+  .toc-wrapper {
+    padding: 20px;
+  }
+  
+  .toc-list.collapsed {
+    display: block;
+  }
+  
+  .toc-list:not(.collapsed) {
+    display: none;
+  }
+  
+  /* Post Content */
+  .post-body h2 {
+    font-size: 22px;
+    margin-top: 30px;
+  }
+  
+  .post-body h3 {
+    font-size: 19px;
+  }
+  
+  .post-body h4 {
+    font-size: 17px;
+  }
+  
+  .post-body table {
+    font-size: 14px;
+  }
+  
+  .post-body th,
+  .post-body td {
+    padding: 8px 10px;
+  }
+  
+  /* Author Bio */
+  .author-bio-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+  
+  .author-bio-avatar {
+    align-self: center;
+  }
+  
+  /* Post Navigation */
+  .post-navigation {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .nav-post-next {
+    flex-direction: row;
+    text-align: left;
+  }
+  
+  /* Related Posts */
+  .related-posts-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  /* Footer */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .footer-bottom-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+  
+  .footer-links-bottom {
+    justify-content: center;
+  }
+  
+  /* Sidebar Widgets */
+  .widget {
+    padding: 20px;
+  }
+  
+  .popular-post {
+    gap: 10px;
+  }
+  
+  .popular-thumbnail {
+    width: 60px;
+    height: 60px;
+  }
+  
+  /* Back to Top */
+  .back-to-top {
+    width: 45px;
+    height: 45px;
+    bottom: 20px;
+    right: 20px;
+    font-size: 16px;
+  }
+  
+  /* Floating Social Share - Mobile Bottom Bar */
+  .floating-share {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    transform: none;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 10px 20px;
+    box-shadow: 0 -2px 10px var(--shadow);
+  }
+  
+  .floating-share-list {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 0;
+  }
+  
+  .floating-share-item {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+  
+  .floating-share-item:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 15px;
+  }
+  
+  .hero-content {
+    bottom: 15px;
+    left: 15px;
+    right: 15px;
+  }
+  
+  .hero-title {
+    font-size: 24px;
+  }
+  
+  .hero-excerpt {
+    font-size: 15px;
+  }
+  
+  .post-title-main {
+    font-size: 24px;
+  }
+  
+  .post-content {
+    padding: 15px;
+  }
+  
+  .widget {
+    padding: 15px;
+  }
+  
+  .footer-main {
+    padding: 40px 0 30px;
+  }
+}
+
+/* ==========================================================================
+   PRINT STYLES
+   ========================================================================== */
+@media print {
+  .header,
+  .sidebar,
+  .floating-share,
+  .back-to-top,
+  .social-share,
+  .footer,
+  .ad-wrapper,
+  .comments-section {
+    display: none !important;
+  }
+  
+  .main-wrapper {
+    grid-template-columns: 1fr;
+    margin: 0;
+  }
+  
+  .post-body {
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+  
+  .post-body a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus Styles */
+button:focus,
+a:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --shadow: rgba(0, 0, 0, 0.5);
+    --shadow-hover: rgba(0, 0, 0, 0.7);
+    --border: #000000;
+  }
+}
+
+/* ==========================================================================
+   BLOGGER SPECIFIC OVERRIDES
+   ========================================================================== */
+.blogger-labels {
+  display: none;
+}
+
+.post-header-line-1 {
+  display: none;
+}
+
+.post-footer {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.post-footer-line {
+  display: none;
+}
+
+.blog-feeds {
+  display: none;
+}
+
+.status-msg-wrap {
+  display: none;
+}
+
+/* Comments Styling */
+.comments .comments-content {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.comments .comment .comment-author {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.comments .comment .comment-body {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 15px;
+  margin: 10px 0;
+  border-left: 3px solid var(--secondary);
+}
+
+.comments .comment .comment-timestamp {
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+/* Archive Widget */
+.ArchiveList {
+  list-style: none;
+  padding: 0;
+}
+
+.ArchiveList li {
+  margin-bottom: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.ArchiveList li:last-child {
+  border-bottom: none;
+}
+
+.ArchiveList a {
+  color: var(--text);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.ArchiveList a:hover {
+  color: var(--primary);
+  padding-left: 5px;
+}
+
+/* Profile Widget */
+.profile-img {
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+}
+
+.profile-data {
+  margin-top: 15px;
+}
+
+.profile-textblock {
+  color: var(--text-light);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Attribution Widget */
+.widget.Attribution {
+  text-align: center;
+  padding: 10px;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.widget.Attribution a {
+  color: var(--primary);
+}
+]]></b:skin>
+
+<!-- Schema Markup for Homepage -->
+<b:if cond='data:view.isHomepage'>
+  <script type='application/ld+json'>
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Hindi Nomad",
+    "url": "<data:blog.homepageUrl/>",
+    "description": "Travel, Trekking and Nomad Lifestyle Blog - Your Ultimate Travel Guide",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "<data:blog.homepageUrl/>search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</b:if>
+
+<!-- Schema Markup for Blog Posts -->
+<b:if cond='data:view.isPost'>
+  <script type='application/ld+json'>
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "<data:post.title/>",
+    "image": "<data:post.thumbnailUrl/>",
+    "datePublished": "<data:post.timestamp.iso8601/>",
+    "dateModified": "<data:post.timestamp.iso8601/>",
+    "author": {
+      "@type": "Person",
+      "name": "Hindi Nomad Team"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Hindi Nomad",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "<data:blog.homepageUrl/>favicon.ico"
+      }
+    },
+    "description": "<data:post.snippet/>",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "<data:post.url/>"
+    }
+  }
+  </script>
+</b:if>
+
+</head>
+
+<body>
+
+<!-- Reading Progress Bar -->
+<div class='reading-progress' id='reading-progress'></div>
+
+<!-- Top Bar -->
+<div class='top-bar'>
+  <div class='container'>
+    <div class='top-bar-text'>Your Ultimate Travel Guide</div>
+    <div class='top-social'>
+      <a href='https://instagram.com/hindinomad' target='_blank' rel='noopener noreferrer'><i class='fab fa-instagram'></i></a>
+      <a href='https://pinterest.com/hindinomad' target='_blank' rel='noopener noreferrer'><i class='fab fa-pinterest'></i></a>
+      <a href='https://facebook.com/hindinomad' target='_blank' rel='noopener noreferrer'><i class='fab fa-facebook'></i></a>
+      <a href='https://twitter.com/hindinomad' target='_blank' rel='noopener noreferrer'><i class='fab fa-twitter'></i></a>
+      <a href='https://youtube.com/hindinomad' target='_blank' rel='noopener noreferrer'><i class='fab fa-youtube'></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class='header'>
+  <div class='header-container'>
+    <div class='logo'>
+      <a expr:href='data:blog.homepageUrl' class='logo-title'><data:blog.title/></a>
+      <span class='logo-tagline'>Explore. Trek. Wander.</span>
+    </div>
+    
+    <nav class='nav'>
+      <ul class='nav-menu'>
+        <li class='nav-item'>
+          <a href='data:blog.homepageUrl' class='nav-link'>Home</a>
+        </li>
+        <li class='nav-item'>
+          <a href='#' class='nav-link'>Destinations</a>
+          <div class='dropdown'>
+            <a href='data:blog.homepageUrl + "search/label/India' class='dropdown-link'>India</a>
+            <a href='data:blog.homepageUrl + "search/label/Asia' class='dropdown-link'>Asia</a>
+            <a href='data:blog.homepageUrl + "search/label/Europe' class='dropdown-link'>Europe</a>
+            <a href='data:blog.homepageUrl + "search/label/World' class='dropdown-link'>World</a>
+          </div>
+        </li>
+        <li class='nav-item'>
+          <a href='#' class='nav-link'>Trekking</a>
+          <div class='dropdown'>
+            <a href='data:blog.homepageUrl + "search/label/Beginner-Treks' class='dropdown-link'>Beginner Treks</a>
+            <a href='data:blog.homepageUrl + "search/label/Advanced-Treks' class='dropdown-link'>Advanced Treks</a>
+            <a href='data:blog.homepageUrl + "search/label/Trek-Guides' class='dropdown-link'>Trek Guides</a>
+          </div>
+        </li>
+        <li class='nav-item'>
+                    <a href='data:blog.homepageUrl + "search/label/Travel-Tips' class='nav-link'>Travel Tips</a>
+        </li>
+        <li class='nav-item'>
+          <a href='data:blog.homepageUrl + "search/label/Gear-Reviews' class='nav-link'>Gear Reviews</a>
+        </li>
+        <li class='nav-item'>
+          <a href='data:blog.homepageUrl + "p/about.html' class='nav-link'>About</a>
+        </li>
+        <li class='nav-item'>
+          <a href='data:blog.homepageUrl + "p/contact.html' class='nav-link'>Contact</a>
+        </li>
+      </ul>
+    </nav>
+    
+    <div class='header-actions'>
+      <button class='search-toggle' id='search-toggle'><i class='fas fa-search'></i></button>
+      <button class='dark-toggle' id='dark-toggle'><i class='fas fa-moon'></i></button>
+      <button class='mobile-menu-toggle' id='mobile-menu-toggle'><i class='fas fa-bars'></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class='mobile-menu' id='mobile-menu'>
+  <div class='mobile-menu-header'>
+    <div class='logo'>
+      <div class='logo-title'><data:blog.title/></div>
+      <span class='logo-tagline'>Explore. Trek. Wander.</span>
+    </div>
+    <button class='mobile-menu-close' id='mobile-menu-close'><i class='fas fa-times'></i></button>
+  </div>
+  
+  <nav class='mobile-nav'>
+    <div class='mobile-nav-item'>
+      <a href='data:blog.homepageUrl' class='mobile-nav-link'>Home</a>
+    </div>
+    <div class='mobile-nav-item'>
+      <a href='data:blog.homepageUrl + "search/label/Destinations' class='mobile-nav-link'>Destinations</a>
+    </div>
+    <div class='mobile-nav-item'>
+      <a href='data:blog.homepageUrl + "search/label/Trekking' class='mobile-nav-link'>Trekking</a>
+    </div>
+    <div class='mobile-nav-item'>
+      <a href='data:blog.homepageUrl + "search/label/Travel-Tips' class='mobile-nav-link'>Travel Tips</a>
+    </div>
+    <div class='mobile-nav-item'>
+      <a href='data:blog.homepageUrl + "search/label/Gear-Reviews' class='mobile-nav-link'>Gear Reviews</a>
+    </div>
+    <div class='mobile-nav-item'>
+      <a href='data:blog.homepageUrl + "p/about.html' class='mobile-nav-link'>About</a>
+    </div>
+    <div class='mobile-nav-item'>
+      <a href='data:blog.homepageUrl + "p/contact.html' class='mobile-nav-link'>Contact</a>
+    </div>
+  </nav>
+</div>
+
+<!-- Mobile Overlay -->
+<div class='mobile-overlay' id='mobile-overlay'></div>
+
+<!-- Main Content -->
+<b:if cond='data:view.isHomepage'>
+  <!-- Homepage Content -->
+  <b:section class='hero-section' id='hero-section' maxwidgets='1'>
+    <b:widget id='FeaturedPost1' locked='true' title='' type='FeaturedPost' version='2'>
+      <b:includable id='main'>
+        <b:if cond='data:posts'>
+          <b:loop values='data:posts' var='post'>
+            <div class='hero'>
+              <img class='hero-image' expr:src='data:post.thumbnailUrl ? resizeImage(data:post.thumbnailUrl, 1200, "1200:600") : "https://via.placeholder.com/1200x600/1B4F72/FFFFFF?text=Hindi+Nomad"' expr:alt='data:post.title'/>
+              <div class='hero-overlay'></div>
+              <div class='hero-content'>
+                <b:if cond='data:post.labels'>
+                  <b:loop values='data:post.labels' var='label'>
+                    <span class='hero-category'><data:label.name/></span>
+                    <b:break/>
+                  </b:loop>
+                </b:if>
+                <h1 class='hero-title'><data:post.title/></h1>
+                <p class='hero-excerpt'><data:post.snippet/></p>
+                <div class='hero-meta'>
+                  <div class='hero-author'>
+                    <img src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEinP3wI7O_5cfHudRZmUVdOTHjj-CJh0cAGw8g/s35/author-avatar.jpg' alt='Author'/>
+                    <span>By <data:post.author.name/></span>
+                  </div>
+                  <span><i class='fas fa-calendar-alt'></i> <data:post.dateHeader/></span>
+                  <span><i class='fas fa-clock'></i> <span class='reading-time'>5</span> min read</span>
+                </div>
+                <a class='hero-btn' expr:href='data:post.url'>Read Full Story →</a>
+              </div>
+            </div>
+          </b:loop>
+        </b:if>
+      </b:includable>
+    </b:widget>
+  </b:section>
+
+  <!-- Trending Posts Bar -->
+  <div class='trending-bar'>
+    <div class='container'>
+      <div class='trending-content'>
+        <span class='trending-label'><i class='fas fa-fire'></i> Trending Now:</span>
+        <div class='trending-posts'>
+          <div class='trending-item'>
+            <span class='trending-number'>1</span>
+            <a href='#' class='trending-title'>Best Treks in Himachal Pradesh</a>
+          </div>
+          <div class='trending-item'>
+            <span class='trending-number'>2</span>
+            <a href='#' class='trending-title'>Budget Travel Guide to Thailand</a>
+          </div>
+          <div class='trending-item'>
+            <span class='trending-number'>3</span>
+            <a href='#' class='trending-title'>Essential Trekking Gear List</a>
+          </div>
+          <div class='trending-item'>
+            <span class='trending-number'>4</span>
+            <a href='#' class='trending-title'>Solo Travel Safety Tips</a>
+          </div>
+          <div class='trending-item'>
+            <span class='trending-number'>5</span>
+            <a href='#' class='trending-title'>Best Time to Visit Ladakh</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaderboard Ad -->
+  <div class='ad-wrapper'>
+    <p class='ad-label'>Advertisement</p>
+    <div class='ad-unit ad-leaderboard'>
+      <ins class='adsbygoogle'
+        style='display:block'
+        data-ad-client='ca-pub-XXXXXXXXXX'
+        data-ad-slot='XXXXXXXXXX'
+        data-ad-format='auto'
+        data-full-width-responsive='true'></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+
+  <!-- Main Layout -->
+  <div class='main-wrapper'>
+    <main class='main-content'>
+      <h2 class='section-heading'>Latest Adventures</h2>
+      
+      <b:section class='main-posts' id='main-posts' maxwidgets='1'>
+        <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+          <b:includable id='main'>
+            <div class='posts-grid'>
+              <b:if cond='data:posts'>
+                <b:loop values='data:posts' var='post' index='postIndex'>
+                  <!-- First post - Large Featured -->
+                  <b:if cond='data:postIndex == 0'>
+                    <article class='post-card featured'>
+                      <div class='post-image-container'>
+                        <img class='post-image' expr:src='data:post.thumbnailUrl ? resizeImage(data:post.thumbnailUrl, 600, "600:350") : "https://via.placeholder.com/600x350/E67E22/FFFFFF?text=No+Image"' expr:alt='data:post.title' loading='lazy'/>
+                        <b:if cond='data:post.labels'>
+                          <span class='post-category'><data:post.labels.first.name/></span>
+                        </b:if>
+                        <b:if cond='data:post.dateHeader == data:blog.latestPostDateHeader'>
+                          <span class='post-new-badge'>New</span>
+                        </b:if>
+                      </div>
+                      <div class='post-content'>
+                        <h3 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h3>
+                        <p class='post-excerpt'><data:post.snippet/></p>
+                        <div class='post-meta'>
+                          <span class='meta-item'><i class='fas fa-user'></i> <data:post.author.name/></span>
+                          <span class='meta-item'><i class='fas fa-calendar'></i> <data:post.dateHeader/></span>
+                          <span class='meta-item'><i class='fas fa-clock'></i> <span class='reading-time'>5</span> min</span>
+                        </div>
+                      </div>
+                    </article>
+                  </b:if>
+                  
+                  <!-- Posts 2-3: Two column layout -->
+                  <b:if cond='data:postIndex == 1'>
+                    <div class='posts-row-2'>
+                  </b:if>
+                  
+                  <b:if cond='data:postIndex &gt;= 1 and data:postIndex &lt;= 2'>
+                    <article class='post-card'>
+                      <div class='post-image-container'>
+                        <img class='post-image' expr:src='data:post.thumbnailUrl ? resizeImage(data:post.thumbnailUrl, 400, "400:220") : "https://via.placeholder.com/400x220/E67E22/FFFFFF?text=No+Image"' expr:alt='data:post.title' loading='lazy'/>
+                        <b:if cond='data:post.labels'>
+                          <span class='post-category'><data:post.labels.first.name/></span>
+                        </b:if>
+                      </div>
+                      <div class='post-content'>
+                        <h3 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h3>
+                        <div class='post-meta'>
+                          <span class='meta-item'><i class='fas fa-user'></i> <data:post.author.name/></span>
+                          <span class='meta-item'><i class='fas fa-calendar'></i> <data:post.dateHeader/></span>
+                          <span class='meta-item'><i class='fas fa-clock'></i> <span class='reading-time'>4</span> min</span>
+                        </div>
+                      </div>
+                    </article>
+                  </b:if>
+                  
+                  <b:if cond='data:postIndex == 2'>
+                    </div> <!-- Close posts-row-2 -->
+                  </b:if>
+                  
+                  <!-- Posts 4-6: Three column layout -->
+                  <b:if cond='data:postIndex == 3'>
+                    <div class='posts-row-3'>
+                  </b:if>
+                  
+                  <b:if cond='data:postIndex &gt;= 3 and data:postIndex &lt;= 5'>
+                    <article class='post-card'>
+                      <div class='post-image-container'>
+                        <img class='post-image' expr:src='data:post.thumbnailUrl ? resizeImage(data:post.thumbnailUrl, 300, "300:220") : "https://via.placeholder.com/300x220/E67E22/FFFFFF?text=No+Image"' expr:alt='data:post.title' loading='lazy'/>
+                        <b:if cond='data:post.labels'>
+                          <span class='post-category'><data:post.labels.first.name/></span>
+                        </b:if>
+                      </div>
+                      <div class='post-content'>
+                        <h3 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h3>
+                        <div class='post-meta'>
+                          <span class='meta-item'><i class='fas fa-calendar'></i> <data:post.dateHeader/></span>
+                          <span class='meta-item'><i class='fas fa-clock'></i> <span class='reading-time'>3</span> min</span>
+                        </div>
+                      </div>
+                    </article>
+                  </b:if>
+                  
+                  <b:if cond='data:postIndex == 5'>
+                    </div> <!-- Close posts-row-3 -->
+                  </b:if>
+                  
+                  <!-- Mid-content Ad after 6 posts -->
+                  <b:if cond='data:postIndex == 6'>
+                    <div class='ad-wrapper'>
+                      <p class='ad-label'>Advertisement</p>
+                      <div class='ad-unit ad-rectangle'>
+                        <ins class='adsbygoogle'
+                          style='display:block'
+                          data-ad-client='ca-pub-XXXXXXXXXX'
+                          data-ad-slot='XXXXXXXXXX'
+                          data-ad-format='auto'
+                          data-full-width-responsive='true'></ins>
+                        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                      </div>
+                    </div>
+                  </b:if>
+                  
+                  <!-- Continue with remaining posts -->
+                  <b:if cond='data:postIndex &gt; 6'>
+                    <article class='post-card'>
+                      <div class='post-image-container'>
+                        <img class='post-image' expr:src='data:post.thumbnailUrl ? resizeImage(data:post.thumbnailUrl, 400, "400:220") : "https://via.placeholder.com/400x220/E67E22/FFFFFF?text=No+Image"' expr:alt='data:post.title' loading='lazy'/>
+                        <b:if cond='data:post.labels'>
+                          <span class='post-category'><data:post.labels.first.name/></span>
+                        </b:if>
+                      </div>
+                      <div class='post-content'>
+                        <h3 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h3>
+                        <div class='post-meta'>
+                          <span class='meta-item'><i class='fas fa-user'></i> <data:post.author.name/></span>
+                                                    <span class='meta-item'><i class='fas fa-calendar'></i> <data:post.dateHeader/></span>
+                          <span class='meta-item'><i class='fas fa-clock'></i> <span class='reading-time'>4</span> min</span>
+                        </div>
+                      </div>
+                    </article>
+                  </b:if>
+                </b:loop>
+              </b:if>
+            </div>
+            
+            <!-- Pagination -->
+            <b:include name='postPagination'/>
+          </b:includable>
+          
+          <b:includable id='postPagination'>
+            <div class='pagination-wrapper'>
+              <div class='pagination'>
+                <b:include name='previousPageLink'/>
+                <b:include name='nextPageLink'/>
+              </div>
+            </div>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </main>
+    
+    <!-- Sidebar -->
+    <aside class='sidebar'>
+      <b:section class='sidebar-section' id='sidebar' maxwidgets='10'>
+        <!-- Search Widget -->
+        <b:widget id='HTML1' locked='false' title='Search' type='HTML' version='2'>
+          <b:includable id='main'>
+            <div class='widget'>
+              <h4 class='widget-title'><i class='fas fa-search'></i> Search</h4>
+              <form class='search-form' expr:action='data:blog.homepageUrl'>
+                <input class='search-input' name='q' placeholder='Search destinations, treks...' type='search'/>
+                <button class='search-btn' type='submit'><i class='fas fa-search'></i></button>
+              </form>
+            </div>
+          </b:includable>
+        </b:widget>
+        
+        <!-- About Author Widget -->
+        <b:widget id='HTML2' locked='false' title='About Author' type='HTML' version='2'>
+          <b:includable id='main'>
+            <div class='widget author-widget'>
+              <img class='author-avatar' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEinP3wI7O_5cfHudRZmUVdOTHjj-CJh0cAGw8g/s100/author-avatar.jpg' alt='Author Avatar'/>
+              <h3 class='author-name'>Hi, I'm Alex!</h3>
+              <p class='author-bio'>Travel enthusiast and trekking lover sharing amazing adventures and practical travel tips from around the world.</p>
+              <div class='author-social'>
+                <a href='https://instagram.com/hindinomad' target='_blank'><i class='fab fa-instagram'></i></a>
+                <a href='https://facebook.com/hindinomad' target='_blank'><i class='fab fa-facebook'></i></a>
+                <a href='https://twitter.com/hindinomad' target='_blank'><i class='fab fa-twitter'></i></a>
+                <a href='https://youtube.com/hindinomad' target='_blank'><i class='fab fa-youtube'></i></a>
+              </div>
+              <a href='data:blog.homepageUrl + "p/about.html' class='author-btn'>Read My Story</a>
+            </div>
+          </b:includable>
+        </b:widget>
+        
+        <!-- Popular Posts Widget -->
+        <b:widget id='PopularPosts1' locked='false' title='Most Read Posts' type='PopularPosts' version='2'>
+          <b:includable id='main'>
+            <div class='widget'>
+              <h4 class='widget-title'><i class='fas fa-book-open'></i> Most Read Posts</h4>
+              <b:if cond='data:posts'>
+                <b:loop values='data:posts' var='post' index='i'>
+                  <div class='popular-post'>
+                    <span class='popular-number'><data:i+1/></span>
+                    <img class='popular-thumbnail' expr:src='data:post.thumbnail ? resizeImage(data:post.thumbnail, 70, "70:70") : "https://via.placeholder.com/70x70/E67E22/FFFFFF?text=HN"' expr:alt='data:post.title' loading='lazy'/>
+                    <div class='popular-content'>
+                      <a class='popular-title' expr:href='data:post.href'><data:post.title/></a>
+                      <div class='popular-date'><data:post.snippet.0/></div>
+                    </div>
+                  </div>
+                </b:loop>
+              </b:if>
+            </div>
+          </b:includable>
+        </b:widget>
+        
+        <!-- AdSense Sidebar Ad -->
+        <b:widget id='HTML3' locked='false' title='Advertisement' type='HTML' version='2'>
+          <b:includable id='main'>
+            <div class='widget'>
+              <div class='ad-wrapper'>
+                <p class='ad-label'>Advertisement</p>
+                <div class='ad-unit ad-sidebar'>
+                  <ins class='adsbygoogle'
+                    style='display:block'
+                    data-ad-client='ca-pub-XXXXXXXXXX'
+                    data-ad-slot='XXXXXXXXXX'
+                    data-ad-format='auto'
+                    data-full-width-responsive='true'></ins>
+                  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+              </div>
+            </div>
+          </b:includable>
+        </b:widget>
+        
+        <!-- Categories Widget -->
+        <b:widget id='Label1' locked='false' title='Browse Topics' type='Label' version='2'>
+          <b:includable id='main'>
+            <div class='widget'>
+              <h4 class='widget-title'><i class='fas fa-tags'></i> Browse Topics</h4>
+              <div class='categories-list'>
+                <b:if cond='data:labels'>
+                  <b:loop values='data:labels' var='label'>
+                    <a class='category-pill' expr:href='data:label.url'>
+                      <data:label.name/>
+                      <span class='category-count'><data:label.count/></span>
+                    </a>
+                  </b:loop>
+                </b:if>
+              </div>
+            </div>
+          </b:includable>
+        </b:widget>
+        
+        <!-- Newsletter Widget -->
+        <b:widget id='HTML4' locked='false' title='Newsletter' type='HTML' version='2'>
+          <b:includable id='main'>
+            <div class='widget newsletter-widget'>
+              <h4 class='newsletter-title'>Never Miss An Adventure!</h4>
+              <p class='newsletter-subtitle'>Get travel tips delivered to your inbox</p>
+              <form class='newsletter-form' action='#' method='post'>
+                <input class='newsletter-input' type='email' placeholder='Enter your email address' required=''/>
+                <button class='newsletter-btn' type='submit'>Subscribe Free</button>
+              </form>
+              <p class='newsletter-privacy'>No spam. Unsubscribe anytime.</p>
+            </div>
+          </b:includable>
+        </b:widget>
+        
+        <!-- Instagram Feed Widget -->
+        <b:widget id='HTML5' locked='false' title='Instagram' type='HTML' version='2'>
+          <b:includable id='main'>
+            <div class='widget'>
+              <h4 class='widget-title'><i class='fab fa-instagram'></i> Follow on Instagram</h4>
+              <div class='instagram-grid'>
+                <div class='instagram-item'><i class='fas fa-image'></i></div>
+                <div class='instagram-item'><i class='fas fa-image'></i></div>
+                <div class='instagram-item'><i class='fas fa-image'></i></div>
+                <div class='instagram-item'><i class='fas fa-image'></i></div>
+                <div class='instagram-item'><i class='fas fa-image'></i></div>
+                <div class='instagram-item'><i class='fas fa-image'></i></div>
+                <div class='instagram-item'><i class='fas fa-image'></i></div>
+                <div class='instagram-item'><i class='fas fa-image'></i></div>
+                <div class='instagram-item'><i class='fas fa-image'></i></div>
+              </div>
+              <p class='instagram-handle'>@hindinomad</p>
+              <a href='https://instagram.com/hindinomad' class='instagram-btn' target='_blank'>Follow Me</a>
+            </div>
+          </b:includable>
+        </b:widget>
+        
+        <!-- Archive Widget -->
+        <b:widget id='BlogArchive1' locked='false' title='Archives' type='BlogArchive' version='2'>
+          <b:includable id='main'>
+            <div class='widget'>
+              <h4 class='widget-title'><i class='fas fa-archive'></i> Archives</h4>
+              <div class='archive-list'>
+                <b:if cond='data:data'>
+                  <b:loop values='data:data' var='i'>
+                    <a class='archive-link' expr:href='data:i.url'>
+                      <data:i.name/> (<data:i.post-count/>)
+                    </a>
+                  </b:loop>
+                </b:if>
+              </div>
+            </div>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </aside>
+  </div>
+
+  <!-- Featured Categories Section -->
+  <section class='featured-categories'>
+    <div class='container'>
+      <h2 class='section-heading'>Explore By Category</h2>
+      <div class='categories-grid'>
+        <a href='data:blog.homepageUrl + "search/label/Destinations' class='category-card'>
+          <img class='category-image' src='https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=80' alt='Destinations' loading='lazy'/>
+          <div class='category-overlay'>
+            <h3 class='category-name'>Destinations 🗺️</h3>
+            <p class='category-count'>15 Posts</p>
+          </div>
+        </a>
+        <a href='data:blog.homepageUrl + "search/label/Trekking' class='category-card'>
+          <img class='category-image' src='https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=80' alt='Trekking' loading='lazy'/>
+          <div class='category-overlay'>
+            <h3 class='category-name'>Trekking 🏔️</h3>
+            <p class='category-count'>12 Posts</p>
+          </div>
+        </a>
+        <a href='data:blog.homepageUrl + "search/label/Travel-Tips' class='category-card'>
+          <img class='category-image' src='https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=80' alt='Travel Tips' loading='lazy'/>
+          <div class='category-overlay'>
+            <h3 class='category-name'>Travel Tips 💡</h3>
+            <p class='category-count'>10 Posts</p>
+          </div>
+        </a>
+        <a href='data:blog.homepageUrl + "search/label/Budget-Travel' class='category-card'>
+          <img class='category-image' src='https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=80' alt='Budget Travel' loading='lazy'/>
+          <div class='category-overlay'>
+            <h3 class='category-name'>Budget Travel 💰</h3>
+            <p class='category-count'>8 Posts</p>
+          </div>
+        </a>
+        <a href='data:blog.homepageUrl + "search/label/Gear-Reviews' class='category-card'>
+          <img class='category-image' src='https://images.unsplash.com/photo-1622290291468-a28f7a7dc62a?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=80' alt='Gear Reviews' loading='lazy'/>
+          <div class='category-overlay'>
+            <h3 class='category-name'>Gear Reviews 🎒</h3>
+            <p class='category-count'>6 Posts</p>
+          </div>
+        </a>
+        <a href='data:blog.homepageUrl + "search/label/Nomad-Life' class='category-card'>
+          <img class='category-image' src='https://images.unsplash.com/photo-1527004013197-933c4bb611b3?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=80' alt='Nomad Life' loading='lazy'/>
+          <div class='category-overlay'>
+            <h3 class='category-name'>Nomad Life 🌍</h3>
+            <p class='category-count'>7 Posts</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</b:if>
+
+<!-- Single Post Page -->
+<b:if cond='data:view.isPost'>
+  <div class='main-wrapper'>
+    <main class='main-content'>
+      <b:section class='post-section' id='post-section' maxwidgets='1'>
+        <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+          <b:includable id='main'>
+            <b:loop values='data:posts' var='post'>
+              <article class='post-article'>
+                <!-- Breadcrumb -->
+                <nav class='breadcrumb'>
+                  <a href='data:blog.homepageUrl'>Home</a>
+                  <span class='breadcrumb-separator'>></span>
+                  <b:if cond='data:post.labels'>
+                    <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
+                    <span class='breadcrumb-separator'>></span>
+                  </b:if>
+                  <span><data:post.title/></span>
+                </nav>
+                
+                <!-- Post Header -->
+                <header class='post-header'>
+                  <b:if cond='data:post.labels'>
+                    <span class='post-category-badge'><data:post.labels.first.name/></span>
+                  </b:if>
+                  <h1 class='post-title-main'><data:post.title/></h1>
+                  <b:if cond='data:post.snippet'>
+                    <p class='post-subtitle'><data:post.snippet/></p>
+                  </b:if>
+                  
+                  <!-- Post Meta -->
+                  <div class='post-meta-main'>
+                    <div class='post-author-info'>
+                                            <img class='post-author-avatar' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEinP3wI7O_5cfHudRZmUVdOTHjj-CJh0cAGw8g/s45/author-avatar.jpg' alt='<data:post.author.name/>'/>
+                      <div class='post-author-details'>
+                        <h4>By <data:post.author.name/></h4>
+                        <div class='post-dates'>
+                          Published: <data:post.dateHeader/>
+                          <b:if cond='data:post.lastUpdated != data:post.timestamp'>
+                            | Updated: <data:post.lastUpdated/>
+                          </b:if>
+                        </div>
+                      </div>
+                    </div>
+                    <div class='post-stats'>
+                      <span class='stat-item'><i class='fas fa-clock'></i> <span class='reading-time'>8</span> min read</span>
+                      <span class='stat-item'><i class='fas fa-eye'></i> <span class='view-count'>1,234</span> views</span>
+                    </div>
+                  </div>
+                  
+                  <!-- Social Share -->
+                  <div class='social-share'>
+                    <span class='share-label'>SHARE:</span>
+                    <div class='share-buttons'>
+                      <a class='share-btn share-facebook' expr:href='"https://www.facebook.com/sharer/sharer.php?u=" + data:post.url.canonical' target='_blank' rel='noopener noreferrer'>
+                        <i class='fab fa-facebook-f'></i> Facebook
+                      </a>
+                      <a class='share-btn share-twitter' expr:href='"https://twitter.com/intent/tweet?url=" + data:post.url.canonical + "&text=" + data:post.title' target='_blank' rel='noopener noreferrer'>
+                        <i class='fab fa-twitter'></i> Twitter
+                      </a>
+                      <a class='share-btn share-pinterest' expr:href='"https://pinterest.com/pin/create/button/?url=" + data:post.url.canonical + "&media=" + data:post.thumbnailUrl + "&description=" + data:post.title' target='_blank' rel='noopener noreferrer'>
+                        <i class='fab fa-pinterest'></i> Pinterest
+                      </a>
+                      <a class='share-btn share-whatsapp' expr:href='"https://wa.me/?text=" + data:post.title + " " + data:post.url.canonical' target='_blank' rel='noopener noreferrer'>
+                        <i class='fab fa-whatsapp'></i> WhatsApp
+                      </a>
+                      <a class='share-btn share-copy' href='#' onclick='copyToClipboard(this.getAttribute("data-url")); return false;' expr:data-url='data:post.url.canonical'>
+                        <i class='fas fa-link'></i> Copy
+                      </a>
+                    </div>
+                  </div>
+                </header>
+                
+                <!-- Featured Image -->
+                <b:if cond='data:post.thumbnailUrl'>
+                  <div class='post-featured-image-container'>
+                    <img class='post-featured-image' expr:src='resizeImage(data:post.thumbnailUrl, 800, "800:500")' expr:alt='data:post.title' loading='lazy'/>
+                    <p class='image-caption'>Explore the breathtaking landscapes and adventures that await.</p>
+                  </div>
+                </b:if>
+                
+                <!-- Table of Contents -->
+                <div class='toc-wrapper' id='toc-wrapper'>
+                  <div class='toc-header'>
+                    <h3 class='toc-title'><i class='fas fa-list'></i> Table of Contents</h3>
+                    <button class='toc-toggle' id='toc-toggle'><i class='fas fa-chevron-up'></i></button>
+                  </div>
+                  <ol class='toc-list' id='toc-list'>
+                    <!-- Generated by JavaScript -->
+                  </ol>
+                </div>
+                
+                <!-- Post Content -->
+                <div class='post-body' id='post-body'>
+                  <data:post.body/>
+                </div>
+                
+                <!-- Post Footer -->
+                <footer class='post-footer'>
+                  <!-- Tags -->
+                  <b:if cond='data:post.labels'>
+                    <div class='post-tags'>
+                      <h4>Tags</h4>
+                      <div class='tags-list'>
+                        <b:loop values='data:post.labels' var='label'>
+                          <a class='tag-item' expr:href='data:label.url'><data:label.name/></a>
+                        </b:loop>
+                      </div>
+                    </div>
+                  </b:if>
+                  
+                  <!-- Author Bio Box -->
+                  <div class='author-bio-box'>
+                    <div class='author-bio-content'>
+                      <img class='author-bio-avatar' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEinP3wI7O_5cfHudRZmUVdOTHjj-CJh0cAGw8g/s80/author-avatar.jpg' alt='<data:post.author.name/>'/>
+                      <div class='author-bio-text'>
+                        <h4 class='author-bio-title'>About the Author</h4>
+                        <h5 class='author-bio-name'><data:post.author.name/></h5>
+                        <p class='author-bio-description'>Passionate travel blogger and trekking enthusiast who loves exploring remote destinations and sharing practical travel advice. Follow along for amazing adventures and insider travel tips!</p>
+                        <div class='author-bio-social'>
+                          <a href='https://instagram.com/hindinomad' target='_blank'><i class='fab fa-instagram'></i></a>
+                          <a href='https://facebook.com/hindinomad' target='_blank'><i class='fab fa-facebook'></i></a>
+                          <a href='https://twitter.com/hindinomad' target='_blank'><i class='fab fa-twitter'></i></a>
+                          <a href='https://youtube.com/hindinomad' target='_blank'><i class='fab fa-youtube'></i></a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Post Navigation -->
+                  <div class='post-navigation'>
+                    <b:if cond='data:newerPageUrl'>
+                      <a class='nav-post nav-post-prev' expr:href='data:newerPageUrl'>
+                        <img class='nav-post-thumbnail' src='https://via.placeholder.com/60x60/E67E22/FFFFFF?text=Prev' alt='Previous Post'/>
+                        <div class='nav-post-content'>
+                          <div class='nav-post-label'>← Previous Post</div>
+                          <div class='nav-post-title'>Previous Adventure</div>
+                        </div>
+                      </a>
+                    </b:if>
+                    
+                    <b:if cond='data:olderPageUrl'>
+                      <a class='nav-post nav-post-next' expr:href='data:olderPageUrl'>
+                        <img class='nav-post-thumbnail' src='https://via.placeholder.com/60x60/E67E22/FFFFFF?text=Next' alt='Next Post'/>
+                        <div class='nav-post-content'>
+                          <div class='nav-post-label'>Next Post →</div>
+                          <div class='nav-post-title'>Next Adventure</div>
+                        </div>
+                      </a>
+                    </b:if>
+                  </div>
+                  
+                  <!-- Related Posts -->
+                  <div class='related-posts'>
+                    <h3>You Might Also Like ✈️</h3>
+                    <div class='related-posts-grid'>
+                      <!-- Related posts will be populated by JavaScript -->
+                      <a href='#' class='related-post-card'>
+                        <img class='related-post-image' src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=300&amp;q=80' alt='Related Post' loading='lazy'/>
+                        <div class='related-post-content'>
+                          <div class='related-post-category'>Destinations</div>
+                          <h4 class='related-post-title'>Amazing Trekking Routes in Nepal</h4>
+                          <div class='related-post-date'>March 15, 2024</div>
+                        </div>
+                      </a>
+                      <a href='#' class='related-post-card'>
+                        <img class='related-post-image' src='https://images.unsplash.com/photo-1464822759844-d150ad6b2b8a?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=300&amp;q=80' alt='Related Post' loading='lazy'/>
+                        <div class='related-post-content'>
+                          <div class='related-post-category'>Travel Tips</div>
+                          <h4 class='related-post-title'>Essential Gear for Mountain Trekking</h4>
+                          <div class='related-post-date'>March 10, 2024</div>
+                        </div>
+                      </a>
+                      <a href='#' class='related-post-card'>
+                        <img class='related-post-image' src='https://images.unsplash.com/photo-1682686581030-7fa4ea0435d3?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=300&amp;q=80' alt='Related Post' loading='lazy'/>
+                        <div class='related-post-content'>
+                          <div class='related-post-category'>Adventure</div>
+                          <h4 class='related-post-title'>Solo Travel Safety Guide</h4>
+                          <div class='related-post-date'>March 5, 2024</div>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+                  
+                  <!-- Banner Ad -->
+                  <div class='ad-wrapper'>
+                    <p class='ad-label'>Advertisement</p>
+                    <div class='ad-unit ad-banner'>
+                      <ins class='adsbygoogle'
+                        style='display:block'
+                        data-ad-client='ca-pub-XXXXXXXXXX'
+                        data-ad-slot='XXXXXXXXXX'
+                        data-ad-format='auto'
+                        data-full-width-responsive='true'></ins>
+                      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                    </div>
+                  </div>
+                </footer>
+              </article>
+              
+              <!-- Comments Section -->
+              <div class='comments-section'>
+                <h3 class='comments-title'>Leave a Comment</h3>
+                <b:include name='comments'/>
+              </div>
+            </b:loop>
+          </b:includable>
+          
+          <b:includable id='comments'>
+            <div id='comments'>
+              <b:if cond='data:post.allowComments'>
+                <b:include name='threadedCommentsDisqus'/>
+              </b:if>
+            </div>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </main>
+    
+    <!-- Sidebar -->
+    <aside class='sidebar'>
+      <b:section class='sidebar-section' id='sidebar-post' maxwidgets='10'>
+        <!-- Same sidebar widgets as homepage but duplicated for post pages -->
+        <b:widget id='HTML6' locked='false' title='Search' type='HTML' version='2'>
+          <b:includable id='main'>
+            <div class='widget'>
+              <h4 class='widget-title'><i class='fas fa-search'></i> Search</h4>
+              <form class='search-form' expr:action='data:blog.homepageUrl'>
+                <input class='search-input' name='q' placeholder='Search destinations, treks...' type='search'/>
+                <button class='search-btn' type='submit'><i class='fas fa-search'></i></button>
+              </form>
+            </div>
+          </b:includable>
+        </b:widget>
+        
+        <b:widget id='HTML7' locked='false' title='About Author' type='HTML' version='2'>
+          <b:includable id='main'>
+            <div class='widget author-widget'>
+              <img class='author-avatar' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEinP3wI7O_5cfHudRZmUVdOTHjj-CJh0cAGw8g/s100/author-avatar.jpg' alt='Author Avatar'/>
+              <h3 class='author-name'>Hi, I'm Alex!</h3>
+              <p class='author-bio'>Travel enthusiast and trekking lover sharing amazing adventures and practical travel tips from around the world.</p>
+              <div class='author-social'>
+                <a href='https://instagram.com/hindinomad' target='_blank'><i class='fab fa-instagram'></i></a>
+                <a href='https://facebook.com/hindinomad' target='_blank'><i class='fab fa-facebook'></i></a>
+                <a href='https://twitter.com/hindinomad' target='_blank'><i class='fab fa-twitter'></i></a>
+                <a href='https://youtube.com/hindinomad' target='_blank'><i class='fab fa-youtube'></i></a>
+              </div>
+              <a href='data:blog.homepageUrl + "p/about.html' class='author-btn'>Read My Story</a>
+            </div>
+          </b:includable>
+        </b:widget>
+        
+        <b:widget id='PopularPosts2' locked='false' title='Most Read Posts' type='PopularPosts' version='2'>
+          <b:includable id='main'>
+            <div class='widget'>
+              <h4 class='widget-title'><i class='fas fa-book-open'></i> Most Read Posts</h4>
+              <b:if cond='data:posts'>
+                <b:loop values='data:posts' var='post' index='i'>
+                  <div class='popular-post'>
+                    <span class='popular-number'><data:i+1/></span>
+                    <img class='popular-thumbnail' expr:src='data:post.thumbnail ? resizeImage(data:post.thumbnail, 70, "70:70") : "https://via.placeholder.com/70x70/E67E22/FFFFFF?text=HN"' expr:alt='data:post.title' loading='lazy'/>
+                    <div class='popular-content'>
+                      <a class='popular-title' expr:href='data:post.href'><data:post.title/></a>
+                      <div class='popular-date'><data:post.snippet.0/></div>
+                    </div>
+                  </div>
+                </b:loop>
+              </b:if>
+            </div>
+          </b:includable>
+        </b:widget>
+        
+                <b:widget id='HTML8' locked='false' title='Advertisement' type='HTML' version='2'>
+          <b:includable id='main'>
+            <div class='widget'>
+              <div class='ad-wrapper'>
+                <p class='ad-label'>Advertisement</p>
+                <div class='ad-unit ad-sidebar'>
+                  <ins class='adsbygoogle'
+                    style='display:block'
+                    data-ad-client='ca-pub-XXXXXXXXXX'
+                    data-ad-slot='XXXXXXXXXX'
+                    data-ad-format='auto'
+                    data-full-width-responsive='true'></ins>
+                  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+              </div>
+            </div>
+          </b:includable>
+        </b:widget>
+        
+        <b:widget id='Label2' locked='false' title='Browse Topics' type='Label' version='2'>
+          <b:includable id='main'>
+            <div class='widget'>
+              <h4 class='widget-title'><i class='fas fa-tags'></i> Browse Topics</h4>
+              <div class='categories-list'>
+                <b:if cond='data:labels'>
+                  <b:loop values='data:labels' var='label'>
+                    <a class='category-pill' expr:href='data:label.url'>
+                      <data:label.name/>
+                      <span class='category-count'><data:label.count/></span>
+                    </a>
+                  </b:loop>
+                </b:if>
+              </div>
+            </div>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </aside>
+  </div>
+
+  <!-- Floating Social Share -->
+  <div class='floating-share' id='floating-share'>
+    <div class='floating-share-list'>
+      <a class='floating-share-item share-facebook' expr:href='"https://www.facebook.com/sharer/sharer.php?u=" + data:post.url.canonical' target='_blank' style='background:#1877f2;'><i class='fab fa-facebook-f'></i></a>
+      <a class='floating-share-item share-twitter' expr:href='"https://twitter.com/intent/tweet?url=" + data:post.url.canonical + "&text=" + data:post.title' target='_blank' style='background:#1da1f2;'><i class='fab fa-twitter'></i></a>
+      <a class='floating-share-item share-pinterest' expr:href='"https://pinterest.com/pin/create/button/?url=" + data:post.url.canonical + "&media=" + data:post.thumbnailUrl + "&description=" + data:post.title' target='_blank' style='background:#bd081c;'><i class='fab fa-pinterest'></i></a>
+      <a class='floating-share-item share-whatsapp' expr:href='"https://wa.me/?text=" + data:post.title + " " + data:post.url.canonical' target='_blank' style='background:#25d366;'><i class='fab fa-whatsapp'></i></a>
+      <a class='floating-share-item share-email' expr:href='"mailto:?subject=" + data:post.title + "&body=" + data:post.url.canonical' style='background:#34495e;'><i class='fas fa-envelope'></i></a>
+    </div>
+  </div>
+</b:if>
+
+<!-- Archive/Label Pages -->
+<b:if cond='data:view.isArchive or data:view.isLabelSearch'>
+  <div class='main-wrapper'>
+    <main class='main-content'>
+      <b:if cond='data:view.isLabelSearch'>
+        <h1 class='section-heading'>Posts in "<data:label.name/>"</h1>
+      <b:else/>
+        <h1 class='section-heading'>Archive</h1>
+      </b:if>
+      
+      <b:section class='archive-posts' id='archive-posts' maxwidgets='1'>
+        <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+          <b:includable id='main'>
+            <div class='posts-grid'>
+              <b:if cond='data:posts'>
+                <b:loop values='data:posts' var='post'>
+                  <article class='post-card'>
+                    <div class='post-image-container'>
+                      <img class='post-image' expr:src='data:post.thumbnailUrl ? resizeImage(data:post.thumbnailUrl, 400, "400:220") : "https://via.placeholder.com/400x220/E67E22/FFFFFF?text=No+Image"' expr:alt='data:post.title' loading='lazy'/>
+                      <b:if cond='data:post.labels'>
+                        <span class='post-category'><data:post.labels.first.name/></span>
+                      </b:if>
+                    </div>
+                    <div class='post-content'>
+                      <h3 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h3>
+                      <p class='post-excerpt'><data:post.snippet/></p>
+                      <div class='post-meta'>
+                        <span class='meta-item'><i class='fas fa-user'></i> <data:post.author.name/></span>
+                        <span class='meta-item'><i class='fas fa-calendar'></i> <data:post.dateHeader/></span>
+                        <span class='meta-item'><i class='fas fa-clock'></i> <span class='reading-time'>4</span> min</span>
+                      </div>
+                    </div>
+                  </article>
+                </b:loop>
+              <b:else/>
+                <div class='no-posts'>
+                  <h3>No posts found</h3>
+                  <p>Sorry, no posts were found. Try searching for something else.</p>
+                  <a href='data:blog.homepageUrl' class='hero-btn'>Back to Home</a>
+                </div>
+              </b:if>
+            </div>
+            
+            <!-- Pagination -->
+            <b:include name='postPagination'/>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </main>
+    
+    <!-- Sidebar -->
+    <aside class='sidebar'>
+      <b:section class='sidebar-section' id='sidebar-archive' maxwidgets='5'>
+        <!-- Simplified sidebar for archive pages -->
+        <b:widget id='HTML9' locked='false' title='Search' type='HTML' version='2'>
+          <b:includable id='main'>
+            <div class='widget'>
+              <h4 class='widget-title'><i class='fas fa-search'></i> Search</h4>
+              <form class='search-form' expr:action='data:blog.homepageUrl'>
+                <input class='search-input' name='q' placeholder='Search destinations, treks...' type='search'/>
+                <button class='search-btn' type='submit'><i class='fas fa-search'></i></button>
+              </form>
+            </div>
+          </b:includable>
+        </b:widget>
+        
+        <b:widget id='Label3' locked='false' title='All Categories' type='Label' version='2'>
+          <b:includable id='main'>
+            <div class='widget'>
+              <h4 class='widget-title'><i class='fas fa-tags'></i> All Categories</h4>
+              <div class='categories-list'>
+                <b:if cond='data:labels'>
+                  <b:loop values='data:labels' var='label'>
+                    <a class='category-pill' expr:href='data:label.url'>
+                      <data:label.name/>
+                      <span class='category-count'><data:label.count/></span>
+                    </a>
+                  </b:loop>
+                </b:if>
+              </div>
+            </div>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </aside>
+  </div>
+</b:if>
+
+<!-- Footer -->
+<footer class='footer'>
+  <div class='footer-main'>
+    <div class='container'>
+      <div class='footer-grid'>
+        <!-- Brand Column -->
+        <div class='footer-widget footer-brand'>
+          <h4 class='footer-title'><data:blog.title/></h4>
+          <p class='footer-tagline'>Explore. Trek. Wander.</p>
+          <p class='footer-description'>Your ultimate travel companion for discovering amazing destinations, epic treks, and nomadic adventures around the world.</p>
+          <div class='footer-social'>
+            <a href='https://instagram.com/hindinomad' target='_blank' rel='noopener noreferrer'><i class='fab fa-instagram'></i></a>
+            <a href='https://pinterest.com/hindinomad' target='_blank' rel='noopener noreferrer'><i class='fab fa-pinterest'></i></a>
+            <a href='https://facebook.com/hindinomad' target='_blank' rel='noopener noreferrer'><i class='fab fa-facebook'></i></a>
+            <a href='https://twitter.com/hindinomad' target='_blank' rel='noopener noreferrer'><i class='fab fa-twitter'></i></a>
+            <a href='https://youtube.com/hindinomad' target='_blank' rel='noopener noreferrer'><i class='fab fa-youtube'></i></a>
+          </div>
+        </div>
+        
+        <!-- Explore Column -->
+        <div class='footer-widget'>
+          <h4>Explore</h4>
+          <ul class='footer-links'>
+            <li><a href='data:blog.homepageUrl'><i class='fas fa-home'></i> Home</a></li>
+            <li><a href='data:blog.homepageUrl + "search/label/Destinations'><i class='fas fa-map-marker-alt'></i> Destinations</a></li>
+            <li><a href='data:blog.homepageUrl + "search/label/Trekking'><i class='fas fa-mountain'></i> Trekking</a></li>
+            <li><a href='data:blog.homepageUrl + "search/label/Travel-Tips'><i class='fas fa-lightbulb'></i> Travel Tips</a></li>
+            <li><a href='data:blog.homepageUrl + "search/label/Gear-Reviews'><i class='fas fa-backpack'></i> Gear Reviews</a></li>
+            <li><a href='data:blog.homepageUrl + "p/about.html'><i class='fas fa-user'></i> About</a></li>
+          </ul>
+        </div>
+        
+        <!-- Topics Column -->
+        <div class='footer-widget'>
+          <h4>Topics</h4>
+          <ul class='footer-links'>
+            <li><a href='data:blog.homepageUrl + "search/label/India'><i class='fas fa-flag'></i> India</a></li>
+            <li><a href='data:blog.homepageUrl + "search/label/Asia'><i class='fas fa-globe-asia'></i> Asia</a></li>
+            <li><a href='data:blog.homepageUrl + "search/label/Europe'><i class='fas fa-globe-europe'></i> Europe</a></li>
+            <li><a href='data:blog.homepageUrl + "search/label/Budget-Travel'><i class='fas fa-dollar-sign'></i> Budget Travel</a></li>
+            <li><a href='data:blog.homepageUrl + "search/label/Solo-Travel'><i class='fas fa-walking'></i> Solo Travel</a></li>
+            <li><a href='data:blog.homepageUrl + "search/label/Adventure'><i class='fas fa-compass'></i> Adventure</a></li>
+          </ul>
+        </div>
+        
+        <!-- Recent Posts Column -->
+        <div class='footer-widget'>
+          <h4>Latest Posts</h4>
+          <div class='footer-recent-post'>
+            <img class='footer-recent-thumbnail' src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=50&amp;q=80' alt='Recent Post' loading='lazy'/>
+            <div class='footer-recent-content'>
+              <a href='#' class='footer-recent-title'>Best Trekking Routes in Himachal</a>
+              <div class='footer-recent-date'>March 20, 2024</div>
+            </div>
+          </div>
+          <div class='footer-recent-post'>
+            <img class='footer-recent-thumbnail' src='https://images.unsplash.com/photo-1464822759844-d150ad6b2b8a?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=50&amp;q=80' alt='Recent Post' loading='lazy'/>
+            <div class='footer-recent-content'>
+              <a href='#' class='footer-recent-title'>Essential Gear for Mountain Adventures</a>
+              <div class='footer-recent-date'>March 18, 2024</div>
+            </div>
+          </div>
+          <div class='footer-recent-post'>
+            <img class='footer-recent-thumbnail' src='https://images.unsplash.com/photo-1682686581030-7fa4ea0435d3?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=50&amp;q=80' alt='Recent Post' loading='lazy'/>
+            <div class='footer-recent-content'>
+              <a href='#' class='footer-recent-title'>Solo Travel Safety Tips</a>
+              <div class='footer-recent-date'>March 15, 2024</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer Bottom -->
+  <div class='footer-bottom'>
+    <div class='container'>
+      <div class='footer-bottom-content'>
+        <div class='footer-copyright'>
+          © 2024 Hindi Nomad. All Rights Reserved.
+        </div>
+        <div class='footer-links-bottom'>
+          <a href='data:blog.homepageUrl + "p/privacy-policy.html'>Privacy Policy</a>
+          <a href='data:blog.homepageUrl + "p/disclaimer.html'>Disclaimer</a>
+          <a href='data:blog.homepageUrl + "p/terms.html'>Terms</a>
+          <a href='data:blog.homepageUrl + "sitemap.xml'>Sitemap</a>
+          <a href='data:blog.homepageUrl + "p/contact.html'>Contact</a>
+        </div>
+        <div class='footer-love'>
+          Made with ❤️ for Travelers
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top Button -->
+<button class='back-to-top' id='back-to-top' aria-label='Back to top'>
+  <i class='fas fa-arrow-up'></i>
+</button>
+
+<!-- Image Lightbox -->
+<div class='lightbox' id='lightbox'>
+  <div class='lightbox-content'>
+    <img class='lightbox-image' id='lightbox-image' alt='Lightbox Image'/>
+        <button class='lightbox-close' id='lightbox-close' aria-label='Close lightbox'>
+      <i class='fas fa-times'></i>
+    </button>
+    <div class='lightbox-caption' id='lightbox-caption'></div>
+  </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+//<![CDATA[
+/* ==========================================================================
+   HINDI NOMAD JAVASCRIPT FUNCTIONALITY
+   ========================================================================== */
+
+// DOM Ready
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize all functionality
+    initMobileMenu();
+    initDarkMode();
+    initReadingProgress();
+    initBackToTop();
+    initTableOfContents();
+    initStickyHeader();
+    initLazyLoading();
+    initImageLightbox();
+    initFloatingShare();
+    initReadingTime();
+    initSmoothScrolling();
+    initSearchToggle();
+});
+
+/* Mobile Menu */
+function initMobileMenu() {
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuClose = document.getElementById('mobile-menu-close');
+    const mobileOverlay = document.getElementById('mobile-overlay');
+    
+    if (mobileMenuToggle && mobileMenu) {
+        mobileMenuToggle.addEventListener('click', function() {
+            mobileMenu.classList.add('active');
+            mobileOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        function closeMenu() {
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        mobileMenuClose.addEventListener('click', closeMenu);
+        mobileOverlay.addEventListener('click', closeMenu);
+        
+        // Close on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                closeMenu();
+            }
+        });
+    }
+}
+
+/* Dark Mode */
+function initDarkMode() {
+    const darkToggle = document.getElementById('dark-toggle');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    // Check for saved theme or default to system preference
+    const savedTheme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateDarkToggleIcon(savedTheme);
+    
+    if (darkToggle) {
+        darkToggle.addEventListener('click', function() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateDarkToggleIcon(newTheme);
+        });
+    }
+    
+    function updateDarkToggleIcon(theme) {
+        const icon = darkToggle?.querySelector('i');
+        if (icon) {
+            icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        }
+    }
+}
+
+/* Reading Progress Bar */
+function initReadingProgress() {
+    if (!document.body.classList.contains('item-view')) return;
+    
+    const progressBar = document.getElementById('reading-progress');
+    const postBody = document.getElementById('post-body');
+    
+    if (progressBar && postBody) {
+        window.addEventListener('scroll', function() {
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight - windowHeight;
+            const scrollTop = window.pageYOffset;
+            const scrollPercent = (scrollTop / documentHeight) * 100;
+            
+            progressBar.style.width = Math.min(scrollPercent, 100) + '%';
+        });
+    }
+}
+
+/* Back to Top Button */
+function initBackToTop() {
+    const backToTop = document.getElementById('back-to-top');
+    
+    if (backToTop) {
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+}
+
+/* Table of Contents */
+function initTableOfContents() {
+    const tocList = document.getElementById('toc-list');
+    const tocToggle = document.getElementById('toc-toggle');
+    const postBody = document.getElementById('post-body');
+    
+    if (!tocList || !postBody) return;
+    
+    // Generate TOC
+    const headings = postBody.querySelectorAll('h2, h3');
+    if (headings.length === 0) {
+        document.getElementById('toc-wrapper').style.display = 'none';
+        return;
+    }
+    
+    headings.forEach(function(heading, index) {
+        // Add ID to heading if it doesn't have one
+        if (!heading.id) {
+            heading.id = 'heading-' + index;
+        }
+        
+        // Create TOC item
+        const tocItem = document.createElement('li');
+        const tocLink = document.createElement('a');
+        tocLink.href = '#' + heading.id;
+        tocLink.textContent = heading.textContent;
+        tocLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById(heading.id).scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        });
+        
+        tocItem.appendChild(tocLink);
+        tocList.appendChild(tocItem);
+    });
+    
+    // TOC Toggle
+    if (tocToggle) {
+        tocToggle.addEventListener('click', function() {
+            tocList.classList.toggle('collapsed');
+            const icon = tocToggle.querySelector('i');
+            icon.className = tocList.classList.contains('collapsed') ? 
+                'fas fa-chevron-down' : 'fas fa-chevron-up';
+        });
+        
+        // Collapse by default on mobile
+        if (window.innerWidth <= 768) {
+            tocList.classList.add('collapsed');
+            tocToggle.querySelector('i').className = 'fas fa-chevron-down';
+        }
+    }
+}
+
+/* Sticky Header */
+function initStickyHeader() {
+    const header = document.querySelector('.header');
+    let lastScrollTop = 0;
+    
+    if (header) {
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                // Scrolling down
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                // Scrolling up
+                header.style.transform = 'translateY(0)';
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+    }
+}
+
+/* Lazy Loading */
+function initLazyLoading() {
+    if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.style.opacity = '0';
+                    img.style.transition = 'opacity 0.3s ease';
+                    
+                    img.addEventListener('load', function() {
+                        img.style.opacity = '1';
+                    });
+                    
+                    observer.unobserve(img);
+                }
+            });
+        });
+        
+        document.querySelectorAll('img[loading="lazy"]').forEach(function(img) {
+            imageObserver.observe(img);
+        });
+    }
+}
+
+/* Image Lightbox */
+function initImageLightbox() {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightbox-image');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
+    
+    if (!lightbox) return;
+    
+    // Add click event to post images
+    document.querySelectorAll('.post-body img, .post-featured-image').forEach(function(img) {
+        img.style.cursor = 'zoom-in';
+        img.addEventListener('click', function() {
+            lightboxImage.src = this.src;
+            lightboxImage.alt = this.alt;
+            lightboxCaption.textContent = this.alt || '';
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+    
+    // Close lightbox
+    function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+    
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function(e) {
+        if (e.target === lightbox) {
+            closeLightbox();
+        }
+    });
+    
+    // Close with Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+            closeLightbox();
+        }
+    });
+}
+
+/* Floating Share */
+function initFloatingShare() {
+    const floatingShare = document.getElementById('floating-share');
+    
+    if (floatingShare) {
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 400) {
+                floatingShare.classList.add('visible');
+            } else {
+                floatingShare.classList.remove('visible');
+            }
+        });
+    }
+}
+
+/* Reading Time Calculator */
+function initReadingTime() {
+    const postBody = document.getElementById('post-body');
+    const readingTimeElements = document.querySelectorAll('.reading-time');
+    
+    if (postBody && readingTimeElements.length > 0) {
+        const text = postBody.textContent || postBody.innerText;
+        const wordCount = text.trim().split(/\s+/).length;
+        const readingTime = Math.ceil(wordCount / 200); // 200 words per minute
+        
+        readingTimeElements.forEach(function(element) {
+            element.textContent = readingTime;
+        });
+    } else {
+        // Default reading times for post cards
+        document.querySelectorAll('.post-card .reading-time').forEach(function(element, index) {
+            const randomTime = Math.floor(Math.random() * 5) + 3; // 3-7 minutes
+            element.textContent = randomTime;
+        });
+    }
+}
+
+/* Smooth Scrolling */
+function initSmoothScrolling() {
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+}
+
+/* Search Toggle */
+function initSearchToggle() {
+    const searchToggle = document.getElementById('search-toggle');
+    const searchInput = document.querySelector('.search-input');
+    
+    if (searchToggle && searchInput) {
+        searchToggle.addEventListener('click', function() {
+            searchInput.focus();
+            searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    }
+}
+
+/* Copy to Clipboard */
+function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function() {
+            showToast('Link copied to clipboard!');
+        });
+    } else {
+        // Fallback for older browsers
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        textArea.style.top = '-999999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        try {
+            document.execCommand('copy');
+            showToast('Link copied to clipboard!');
+        } catch (err) {
+            showToast('Failed to copy link');
+        }
+        
+        textArea.remove();
+    }
+}
+
+/* Toast Notification */
+function showToast(message) {
+    const toast = document.createElement('div');
+    toast.textContent = message;
+    toast.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: var(--accent);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 500;
+        z-index: 9999;
+        opacity: 0;
+        transform: translateY(-20px);
+        transition: all 0.3s ease;
+    `;
+    
+    document.body.appendChild(toast);
+    
+    // Animate in
+    setTimeout(function() {
+        toast.style.opacity = '1';
+        toast.style.transform = 'translateY(0)';
+    }, 100);
+    
+    // Animate out
+    setTimeout(function() {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-20px)';
+        setTimeout(function() {
+            document.body.removeChild(toast);
+        }, 300);
+    }, 3000);
+}
+
+/* Auto-insert Ads in Content */
+function insertAdsInContent() {
+    const postBody = document.getElementById('post-body');
+    if (!postBody) return;
+    
+    const paragraphs = postBody.querySelectorAll('p');
+    if (paragraphs.length > 4) {
+        const adHTML = `
+            <div class="ad-wrapper">
+                <p class="ad-label">Advertisement</p>
+                <div class="ad-unit ad-rectangle">
+                    <ins class="adsbygoogle"
+                        style="display:block"
+                        data-ad-client="ca-pub-XXXXXXXXXX"
+                        data-ad-slot="XXXXXXXXXX"
+                        data-ad-format="auto"
+                        data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+            </div>
+        `;
+        
+        // Insert after 4th paragraph
+        const insertAfter = paragraphs[3];
+        insertAfter.insertAdjacentHTML('afterend', adHTML);
+        
+        // Insert after 8th paragraph if exists
+        if (paragraphs.length > 8) {
+            const insertAfter2 = paragraphs[7];
+            insertAfter2.insertAdjacentHTML('afterend', adHTML);
+        }
+    }
+}
+
+// Initialize ad insertion on post pages
+if (document.body.classList.contains('item-view')) {
+    insertAdsInContent();
+}
+
+/* Performance Optimizations */
+// Defer non-critical functions
+setTimeout(function() {
+    // Load related posts via AJAX if needed
+    // Initialize analytics
+    // Other non-critical initializations
+}, 2000);
+
+//]]>
+</script>
+
+<!-- Blogger Attribution Widget (Required) -->
+<b:section class='attribution-section' id='attribution' maxwidgets='1'>
+  <b:widget id='Attribution1' locked='true' title='' type='Attribution' version='2'>
+    <b:includable id='main'>
+      <div class='widget Attribution'>
+        <a expr:href='data:attribution.url' rel='nofollow' target='_blank'>
+          <data:attribution.text/>
+                </a>
+      </div>
+    </b:includable>
+  </b:widget>
+</b:section>
+
+</body>
+</html>
